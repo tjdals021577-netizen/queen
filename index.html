@@ -672,9 +672,43 @@ body{padding-top:38px}
 .tst{bottom:calc(112px + env(safe-area-inset-bottom))!important}
 @media(max-width:360px){.fqb{font-size:12px}}
 </style>
+
+<style id="simcss">
+.simhdr{position:relative;z-index:210;text-align:center;padding:8px 14px;background:#2b2210;color:#e8c87a;font-size:11.5px;font-weight:700;border-bottom:1px solid rgba(232,200,122,.35)}
+.simhdr b{color:#ffd76a;font-weight:900}
+.simfacts{position:relative;z-index:20;background:#08080a;padding:2px 0 18px}
+.sf{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;border-top:1px solid #23232a;padding-top:16px}
+.sf div{text-align:center;padding:2px 2px}
+.sf b{display:block;font-size:15.5px;font-weight:900;color:#e8c87a;letter-spacing:-.05em;line-height:1.2}
+.sf span{display:block;margin-top:5px;font-size:10px;line-height:1.4;color:#8a887f;font-weight:600;letter-spacing:-.02em;word-break:keep-all}
+.emp{position:relative;z-index:20;background:#0b0b0e;padding:52px 0 46px;border-top:1px solid #1c1c22}
+.emp .kick{font-size:10.5px;letter-spacing:.26em;color:#c9a961;font-weight:800;text-indent:.26em}
+.emp h3{font-size:25px;font-weight:800;letter-spacing:-1.3px;line-height:1.35;margin-top:12px;color:#f5f3ee}
+.emplist{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+.emplist p{background:#121218;border:1px solid #23232c;border-radius:12px;padding:14px 15px;font-size:13.5px;line-height:1.68;color:#b8b5ac;letter-spacing:-.02em;word-break:keep-all}
+.emplist b{color:#e8c87a;font-weight:800}
+.emp-sub{margin:34px 0 18px;font-size:16px;font-weight:700;line-height:1.6;color:#f5f3ee;letter-spacing:-.03em;text-align:center}
+.flow{position:relative;z-index:20;background:#0b0b0e;padding:56px 0 38px;border-top:1px solid #1c1c22}
+.flow .kick{font-size:10.5px;letter-spacing:.28em;color:#c9a961;font-weight:800;text-indent:.28em}
+.flow h3{font-size:26px;font-weight:800;letter-spacing:-1.4px;line-height:1.34;margin-top:12px;color:#f5f3ee}
+.fsteps{list-style:none;margin-top:22px;border-top:1px solid #23232a}
+.fsteps li{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid #1c1c22}
+.fsteps li>b{flex:0 0 auto;font-family:Georgia,'Times New Roman',serif;font-size:19px;font-weight:900;color:#e8c87a;line-height:1.1;min-width:28px}
+.fsteps strong{display:block;font-size:15.5px;font-weight:800;color:#f5f3ee;letter-spacing:-.03em}
+.fsteps span{display:block;margin-top:5px;font-size:13px;line-height:1.68;color:#9a988f;letter-spacing:-.02em;word-break:keep-all}
+
+.hero0{min-height:0!important;padding:16px 0 12px!important}
+.h0cue{margin-top:14px!important;padding:10px 14px 9px!important}
+.h0cue svg{width:22px!important;height:22px!important;margin-top:2px!important;animation:h0b2 1.1s ease-in-out infinite!important}
+@keyframes h0b2{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.simfacts{padding:0 0 14px!important}
+.sf{padding-top:12px!important}
+#proof{padding-top:26px!important}
+</style>
 </head>
 <body>
 <div class="fqb" id="fqb"><span class="fqd"></span><span id="fqt">오늘 <b>무료 상담</b> 선착순 <b id="fqn">3</b>명 · 15분 통화 ›</span></div>
+
 
 <section class="hero0">
  <img class="h0bg" src="assets/img_01.webp" alt="" aria-hidden="true">
@@ -685,12 +719,24 @@ body{padding-top:38px}
   <p class="h0kick">20분 상담 3만 원, 하루 40분이면<br><span class="h0won">월 <b>150만원</b></span></p>
   <p class="h0sub">카드 한 장 몰라도, 배웠는데 수익이 없어도 상관없습니다.<br><b style="color:#f5f3ee">리딩부터 마케팅까지 1:1로 직접 잡아드립니다.</b></p>
   <a class="h0cue" href="#proof" id="h0go">
-   <span class="l0">믿기 어려우시죠?</span>
+   <span class="l0">아래로 내려서 확인하기 ↓</span>
    <span class="l1">역대 최고 9월 입금 <b>1,112만원</b> 캡처 보기</span>
    <svg viewBox="0 0 24 24" fill="none" stroke="#c9a961" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l7 8 7-8"/></svg>
   </a>
  </div>
 </section>
+
+
+<section class="simfacts" id="facts">
+ <div class="w">
+  <div class="sf">
+   <div><b>1,112만원</b><span>9월 한 달 · 타로 상담만으로</span></div>
+   <div><b>20분 3만원</b><span>하루 40분이면 월 150만원</span></div>
+   <div><b>1:1 무제한</b><span>결제 후 피드백 계속</span></div>
+  </div>
+ </div>
+</section>
+
 
 <section class="cream" id="proof" style="padding-top:44px">
  <div class="w">
@@ -698,17 +744,14 @@ body{padding-top:38px}
   <div class="num rv d1"><span id="cnt">0</span><i>만원</i></div>
   <div class="desc">
    <p data-rv>가르치기만 하는 게 아니에요.<br>제가 직접 상담해서 번 돈이에요.</p>
-   <p data-rv>컨설팅 비용 아니에요.<br>오직 타로 상담만으로 번 거예요.</p>
+   
    <p data-rv>가게도, 직원도 없습니다.<br>오로지 <b>폰 하나로</b> 법니다.<br>하루도 안 빠지고 상담해서 법니다.</p>
    <div class="deck rv d2" id="deck">
     <div class="dks">
     <div class="ring" id="ring">
      <div class="dk"><img src="assets/img_03.webp" alt="2026년 9월 페이머니 입금 캘린더"><span>2026년 9월 · 타로 상담 전용 계좌</span></div>
      <div class="dk"><img loading="lazy" decoding="async" src="assets/img_04.webp" alt="카카오페이 입금 내역 9월 24일 → 25일"><span>9월 24일 → 25일</span></div>
-      <div class="dk"><img loading="lazy" decoding="async" src="assets/img_05.webp" alt="카카오페이 입금 내역 9월 23일 → 24일"><span>9월 23일 → 24일</span></div>
      <div class="dk"><img loading="lazy" decoding="async" src="assets/img_06.webp" alt="카카오페이 입금 내역 9월 22일 → 23일"><span>9월 22일 → 23일</span></div>
-     <div class="dk"><img loading="lazy" decoding="async" src="assets/img_07.webp" alt="카카오페이 입금 내역 9월 20일"><span>9월 20일</span></div>
-     <div class="dk"><img loading="lazy" decoding="async" src="assets/img_08.webp" alt="카카오페이 입금 내역 9월 19일 저녁"><span>9월 19일 저녁</span></div>
     </div>
     <button class="dka l" type="button" aria-label="이전">&#8249;</button>
     <button class="dka r" type="button" aria-label="다음">&#8250;</button>
@@ -720,131 +763,18 @@ body{padding-top:38px}
  </div>
 </section>
 
-<style>
-/* ── 50대 수강생 실제 카톡 후기 (빨간 강조 박스 · 2026.11.26) ── */
-.r50{background:#f4f1ea;padding:0 0 56px;margin-top:-30px;position:relative;z-index:20}
-.r50box{border:2.5px solid #e11d48;border-radius:20px;background:#fff5f5;overflow:hidden;
- box-shadow:0 16px 36px rgba(225,29,72,.15),0 0 0 7px rgba(225,29,72,.055)}
-.r50bar{display:flex;align-items:center;justify-content:space-between;gap:8px;
- background:#e11d48;color:#fff;padding:9px 15px;letter-spacing:-.01em}
-.r50bar span{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;white-space:nowrap}
-.r50bar span:before{content:"";width:5px;height:5px;border-radius:50%;background:#fff;flex:0 0 auto}
-.r50bar b{font-size:12px;font-weight:900;letter-spacing:0;white-space:nowrap}
-.r50in{padding:14px 15px 14px}
-.r50h{font-size:17px;font-weight:800;line-height:1.44;letter-spacing:-.055em;color:#1c1413;word-break:keep-all}
-.r50h em{font-style:normal;font-weight:900;color:#e11d48;margin-right:2px}
-.r50n{display:flex;gap:8px;margin-top:10px}
-.r50n div{flex:1;background:#fff;border:1.5px solid #fbd0d6;border-radius:12px;padding:8px 6px 9px;text-align:center}
-.r50n b{display:block;font-size:26px;font-weight:900;color:#e11d48;letter-spacing:-.06em;line-height:1.05}
-.r50n span{display:block;margin-top:4px;font-size:10.5px;font-weight:700;color:#9f1239;letter-spacing:-.01em}
-.r50q{margin-top:11px;font-size:12.5px;font-weight:700;color:#7f1d1d;letter-spacing:-.02em;line-height:1.6;text-align:center;word-break:keep-all}
-.r50q b{font-weight:900;color:#e11d48}
-.r50s{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}
-.r50s figure{margin:0;position:relative;border-radius:10px;overflow:hidden;border:1px solid #f4c9cf;cursor:zoom-in;background:#dde6ea;line-height:0}
-.r50s img{width:100%;height:auto;display:block}
-.r50s .zm{position:absolute;right:5px;top:5px;width:19px;height:19px;border-radius:50%;
- background:rgba(20,20,24,.55);display:flex;align-items:center;justify-content:center}
-.r50s .zm svg{width:10px;height:10px}
-.r50c{margin-top:9px;font-size:11px;line-height:1.65;color:#8a5a5f;text-align:center;letter-spacing:-.02em;word-break:keep-all}
-</style>
 
-<section class="r50" id="proof50">
+<section class="emp" id="empathy">
  <div class="w">
-  <div class="r50box">
-   <div class="r50bar">
-    <span>수강생 실제 카톡</span>
-    <b>11.26 · 50대</b>
-   </div>
-   <div class="r50in">
-   <p class="r50h"><em>50대</em> 수강생이 잡은 예약 하나에</p>
-   <div class="r50n">
-    <div><b>30분</b><span>상담 시간</span></div>
-    <div><b>5만원</b><span>상담 단가</span></div>
-   </div>
-   <p class="r50q">&ldquo;예약 잡았슝~&rdquo; &middot; &ldquo;30분&rdquo; &middot; &ldquo;5만&rdquo;</p>
-   <div class="r50s">
-    <figure tabindex="0" role="button" aria-label="수강생 카톡 캡처 크게 보기 1"><img src="assets/img_91.webp" loading="lazy" decoding="async" alt="수강생이 손님 예약을 잡았다고 보낸 카톡 — 30분 5만원"><i class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></i></figure>
-    <figure tabindex="0" role="button" aria-label="수강생 카톡 캡처 크게 보기 2"><img src="assets/img_92.webp" loading="lazy" decoding="async" alt="수강생 카톡 이어지는 부분 — 30분 5만원 예약에 기뻐하는 대화"><i class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></i></figure>
-   </div>
-   <p class="r50c">2026.11.26 밤 6시 51분 카톡 그대로 &middot; 이름만 가렸어요<br>사진을 누르면 크게 볼 수 있어요</p>
-   </div>
+  <div class="kick">혹시 지금 이 상태신가요</div>
+  <h3>타로 배워보고 싶은데,<br>막막해서 멈춰 계셨죠</h3>
+  <div class="emplist">
+   <p><b>혼자 시작하려니 막막하고</b> — 16~18장 간이 카드로는 실전 리딩이 안 돼서 중도에 멈춥니다.</p>
+   <p><b>배웠는데 손님이 안 오고</b> — 자격증을 따도 손님이 오는 길이 없으면 수익이 안 납니다.</p>
+   <p><b>그래서 같이 잡습니다</b> — 정석 78장 리딩부터 계정 세팅·문의 글·첫 결제까지 1:1로 붙어드립니다.</p>
   </div>
- </div>
-</section>
-<script>(function(){
- /* 50대 후기 캡처 확대 — #ov 라이트박스는 문서 뒤쪽에 있으므로 클릭 위임으로 연결 */
- function open(u){
-  var ov=document.getElementById('ov'),im=document.getElementById('ovimg'),x=document.getElementById('ovx');
-  if(!ov||!im)return;
-  im.src=u;ov.classList.add('on');if(x)x.classList.add('on');document.documentElement.style.overflow='hidden';
- }
- function pick(t){return t&&t.closest?t.closest('.r50s figure'):null;}
- document.addEventListener('click',function(e){
-  var f=pick(e.target); if(!f)return;
-  var g=f.querySelector('img'); if(g)open(g.src);
- });
- document.addEventListener('keydown',function(e){
-  if(e.key!=='Enter'&&e.key!==' ')return;
-  var f=pick(e.target); if(!f)return;
-  var g=f.querySelector('img'); if(!g)return;
-  e.preventDefault();open(g.src);
- });
-})();</script>
-
-<section class="ease0">
- <div class="w">
-  <p class="e0a">타로 부업, 해보고 싶은데<br>어려울까 봐 망설이고 계셨죠.</p>
-  <p class="e0b">타로 전문가가 되는 게 목표가 아니에요.<br><b>타로를 처음 배우신 분들도 됩니다.</b></p>
-  <p class="e0b" style="margin-top:14px"><b>타로 처음 배운 뒤, 5일 만에 수익화 10만원 성공</b><br><span style="font-size:13.5px;opacity:.75">( 하단 후기에서 볼 수 있습니다 )</span></p>
-  <div class="e0l fx2">
-   <div><b>타로를 몰라도</b><span>만신2 리딩 교육부터 홍보 마케팅, 손님 상담 기술, 단가 교육, 단골 확보까지 전부 잡아드립니다</span></div>
-   <div><b>틀려도</b><span>곁에서 계속 실시간 피드백하고 컨펌합니다</span></div>
-   <div><b>시간이 없어도</b><span>하루 40분이면 상담 두 건 받을 수 있습니다</span></div>
-  </div>
-  <p class="e0c">단가 낮은 부업이 아니에요. <b>20분에 3만원</b> 단가입니다.<br>저도 처음엔 부업으로 시작했다가, 지금은 <b>본업</b>이 됐어요.</p>
- </div>
-</section>
-
-<section class="who0">
- <div class="w">
-  <h2 class="wh">이 중에<br>본인 얘기 있으세요?</h2>
-  <p class="ws">지금 배우는 분들이에요.<br>타로 전문가는 <b>한 명도 없었어요.</b></p>
-  <div class="wg">
-   <div class="wc"><span class="ic"><svg viewBox="0 0 24 24"><path d="M14 3a8 8 0 1 0 7 11.5A7 7 0 0 1 14 3z"/></svg></span><b>육아 중인 엄마</b><em>“애 재우고 밤 9시부터”</em></div>
-   <div class="wc"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2M3 12h18"/></svg></span><b>직장인 투잡</b><em>“퇴근하고 한 시간만”</em></div>
-   <div class="wc"><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-4 10 4-10 4z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><b>대학생 · 20대</b><em>“알바보단 나은 걸로”</em></div>
-   <div class="wc"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg></span><b>부업만 여러 번 실패</b><em>“이번엔 진짜 끝까지”</em></div>
-  </div>
-  <p class="wb">공통점은 하나, <em>시간이 없다는 것.</em></p>
-  <p class="ws">그래서 <b>하루 40분, 상담 두 건</b>이면<br>되는 구조로 잡아드려요.</p>
- </div>
-</section>
-
-
-<section class="hook">
- <div class="w">
-  <p class="hl" data-rv>부업은 찾고 있는데<br><span class="g">뭘 해야 할지</span> 모르겠다면.</p>
-  <div class="under" data-rv>저도 그 자리에 있었어요.<br>지금은 폰 하나로 상담하면서 지냅니다.</div>
-  <div class="story">
-   <p data-rv>저도 강의비로만 1000만원 넘게 썼어요.<br>자격증도 돈 주고 세 개 땄습니다.</p>
-   <div class="certs fx2">
-    <div class="cert"><img loading="lazy" decoding="async" class="rc2" src="assets/img_09.webp" alt="심리상담사 1급 자격증 (민간자격)"><i class="czm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></i></div>
-    <div class="cert"><img loading="lazy" decoding="async" class="rc2" src="assets/img_10.webp" alt="타로심리상담사 1급 자격증 (민간자격)"><i class="czm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></i></div>
-    <div class="cert"><img loading="lazy" decoding="async" class="rc2" src="assets/img_11.webp" alt="SNS마케팅 전문가 1급 자격증 (민간자격)"><i class="czm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></i></div>
-   </div>
-  <p class="chint">자격증을 누르면 크게 볼 수 있어요</p>
-   <div class="bankwrap fx2">
-    <div class="bank"><div><div class="bl">부업 통장 · 입금</div><div class="bn">₩0</div></div><div class="bl">자격증 세 개 후</div></div>
-    <div class="stamp">남는 게 없었어요</div>
-   </div>
-   <p data-rv>강의는 듣고 나면 결국 혼자 남습니다.<br>머리로만 알게 되고, 혼자 해보다가 접습니다.</p>
-   <p class="pt" data-rv>타로는 자격증 싸움이 아니에요.<br>얼마나 빨리 돈으로 바꾸느냐예요.</p>
-
-   <p data-rv>카드는 볼 줄 아는데 수익이 안 나는 이유,<br><b style="color:#fff">손님이 오는 길이 없어서예요.</b></p>
-
-   <p data-rv>플랫폼에 들어가면 되지 않냐고요.<br>들어간다고 문의가 오는 게 아니에요.</p>
-
-   <div class="vs fx2">
+  <p class="emp-sub">플랫폼에 들어가면 되지 않냐고요?<br>들어간다고 문의가 오는 게 아니에요.</p>
+  <div class="vs fx2">
     <div class="col">
       <div class="h">플랫폼에 들어가면</div>
       <div class="lst"><div></div><div></div><div></div><div></div><div class="you">나 (신규)</div></div>
@@ -862,20 +792,16 @@ body{padding-top:38px}
       <div class="mini">내 손님, 내 단골. 전부 내 통장으로 와요.</div>
     </div>
    </div>
-
-   <p data-rv>제가 잡아드리는 건 타로가 아니라<br><b style="color:#fff">손님이 오는 길</b>입니다.</p>
-   <p data-rv>내 계정, 내 손님, 내 단골.<br>수수료 없이 전부 내 겁니다.</p>
-   <p data-rv>언제까지 아는 것만 늘리실 건가요.</p>
-  </div>
  </div>
 </section>
+
 
 <section class="octs">
  <div class="w">
   <div class="okick"><span class="olive">LIVE</span>수강생 장문 후기 · 지금 진행 중</div>
-  <h3 class="oh">결제 전엔 다들<br><em>반신반의했어요</em></h3>
+  <h3 class="oh">배우기 전엔 다들<br><em>똑같이 망설였어요</em></h3>
 
-  <div class="oswipe"><span class="oh2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.8a6 6 0 0 1-4.6-2.2L4.3 15a1.5 1.5 0 0 1 2.3-1.9L9 15"/></svg></span>옆으로 밀어서 다음 후기 <b class="ocnt"><i>1</i> / 4</b></div>
+  <div class="oswipe"><span class="oh2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.8a6 6 0 0 1-4.6-2.2L4.3 15a1.5 1.5 0 0 1 2.3-1.9L9 15"/></svg></span>옆으로 밀어서 다음 후기 <b class="ocnt"><i>1</i> / 2</b></div>
   <div class="owrap"><button class="onav prev" type="button" aria-label="이전 후기">‹</button><button class="onav next" type="button" aria-label="다음 후기">›</button>
   <div class="otrack">
   <div class="oc">
@@ -907,36 +833,7 @@ body{padding-top:38px}
    <div class="oth nine"><img loading="lazy" decoding="async" src="assets/img_12.webp" alt="수강생 장문 후기 1"><img loading="lazy" decoding="async" src="assets/img_13.webp" alt="수강생 장문 후기 2"><img loading="lazy" decoding="async" src="assets/img_14.webp" alt="350만원 적게 드렸다"><img loading="lazy" decoding="async" src="assets/img_15.webp" alt="8일 만에 200만원"><img loading="lazy" decoding="async" src="assets/img_16.webp" alt="8일 만에 하루 67만원"><img loading="lazy" decoding="async" src="assets/img_17.webp" alt="5일 만에 83만원 입금 내역"></div>
    <p class="oth-n">원본 캡처 · 눌러서 크게 보기</p>
   </div>
-  <div class="oc">
-   <div class="otag">타로 리딩 경험자 · 일시불 결제</div>
-   <div class="obig">천 원 질문 받던 분이<br><em>30분 상담에 5만원</em></div>
-   <p class="osub">"이전이라면 50번 상담해야 했던 게, 단 30분 만에.."</p>
-   <ol class="otl">
-    <li><span>결제</span><b>1:1 컨설팅 시작</b></li>
-    <li><span>22시간</span><b>첫 문의</b></li>
-    <li><span>58시간</span><b>첫 수익 5만원</b></li>
-    <li class="g"><span>그날 아침</span><b>10만원</b></li>
-   </ol>
-   <div class="oq"><div class="oqt">본의 아니게 일시불로 결제해서 마음의 부담이 컸고, 형식적인 마케팅이라도 잘 흡수해오자, 실망할 수업이어도 나는 얻는 게 있을 것이다, 불안감을 외면하면서 자기합리화를 많이 했어요.<br><br>그런데 처음 멘토링을 받을 때부터 아 수익화란 이런 것이구나 싶었어요. 이 마인드만 잘 흡수해가도 본전일 거라고 스스로를 또 다독였어요.<br><br>그런데 지금은 너무 기쁘고 벅차서 페이스 잃을까봐 오히려 차분해지려고 노력하는 중이에요. 계산해보니 <b>22시간 만에 첫 문의</b>를 받았고 <b>58시간 만에 첫 수익</b>을 냈어요.<br><br><b>이게 되네. 나도 할 수 있구나 싶었습니다.</b><br><br>아직 배울 것도 많고 보완해야 할 것도 많지만, 가능성을 본 지금은 더 이상 초조하거나 불안하지 않습니다. 더욱 목표에 집중하고 차분해지는 데 에너지를 쓸 수 있게 됐어요.<br><br>스스로에게 큰 투자를 해준 나 자신에게 고맙고, 24시간 하루종일 멘토링 해주신 아영 선생님 감사합니다.</div><button class="omore" type="button">후기 전체 보기 ⌄</button></div>
-   <div class="oth">
-    <img loading="lazy" decoding="async" src="assets/img_18.webp" alt="첫 수익 5만원 카카오페이 내역">
-    <img loading="lazy" decoding="async" src="assets/img_19.webp" alt="단 30분 만에 대화">
-    <img loading="lazy" decoding="async" src="assets/img_20.webp" alt="같은 날 아침 추가 5만원">
-    <img loading="lazy" decoding="async" src="assets/img_21.webp" alt="수강생 장문 후기 원본">
-   </div>
-   <p class="oth-n">원본 캡처 · 눌러서 크게 보기</p>
   </div>
-
-  <div class="oc">
-   <div class="otag">타로 완전 처음 · 사업 접고 시작</div>
-   <div class="obig">사업 접고 들어온 분이<br><em>2주 만에 결제 3건</em></div>
-   <div class="oq"><div class="oqt">사업 접고 힘들 때 우연히 광고 보고 들어왔는데 진짜 잘한 선택이었어요. 배우는 게 서툰 편인데 아영 멘토님은 대충 넘어가는 법 없이 끝까지 구체적으로 잡아주시고, 조급하고 불안할 때도 "되는 건 내가 해줄 테니 포기하지 말고 꾸준히 하라"며 정신 바짝 차리게 해주십니다.<br><br>쌤이 "이렇게 해보세요" 하시면 다음 날 바로 반응 오고 결제까지 이어져요. 어떻게 글을 써야 사람들의 관심을 끌고 결제까지 이어지는지 정확하게 알려주시고 그대로만 했더니 <b>2주 만에 결제 3건</b> 연달아 들어온 거 실화냐구요.<br><br>쌤은 잘될 거라는 말만 하시는 게 아니라 실제 결과로 보여주시니까 믿고 따라갈 수밖에 없어요.</div><button class="omore" type="button">후기 전체 보기 ⌄</button></div>
-   <div class="oth one5"><div class="o5main"><img loading="lazy" decoding="async" src="assets/img_27.webp" alt="수강생 후기 원본"></div><div class="o5row"><img loading="lazy" decoding="async" src="assets/img_28.webp" alt="상담 3만원 · 하루 9만원"><img loading="lazy" decoding="async" src="assets/img_29.webp" alt="상담 마무리 코칭"><img loading="lazy" decoding="async" src="assets/img_30.webp" alt="갑자기 들어온 문의"><img loading="lazy" decoding="async" src="assets/img_31.webp" alt="첫 상담 후 감사 인사"></div></div>
-   <p class="oth-n">원본 캡처 · 눌러서 크게 보기</p>
-  </div>
-  </div>
-  </div>
-  <div class="odots"><i class="on"></i><i></i><i></i><i></i></div>
 
   <p class="odis">수강생 개인정보는 가렸어요. 수익은 활동량과 상황에 따라 다르고, 같은 결과를 보장하지 않아요.</p>
  </div>
@@ -968,80 +865,29 @@ body{padding-top:38px}
      <span>20분에 3만원이에요. 빠른 분은 1~3일 안에 첫 손님이 오기도 해요. 위에 올린 입금 내역이 그 기록이에요.</span>
     </div>
    </div>
-   <div class="row rv d3" style="cursor:default">
-    <span class="rn">Q</span>
-    <div class="rt">
-     <b>지금 뭘 하면 되나요</b>
-     <span>카톡으로 지금 상황만 한 줄 남겨주세요. 될지 안 될지부터 먼저 말씀드려요.</span>
-    </div>
-   </div>
+   
         </div>
  </div>
 </section>
 
 
-<section class="cw ask">
- <div class="w chd">
-  <div class="kick rv"><em>01</em>문의</div>
-  <h3 data-rv>스레드 보고<br>이렇게 연락이 옵니다</h3>
-  <p data-rv>글을 올려두면 카카오톡 채널로 넘어옵니다.<br>이름과 개인정보는 전부 가렸습니다.</p>
-  <div class="hint rv d2"><svg viewBox="0 0 24 24" fill="none" stroke="#7a7972" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg><span>사진을 누르면 크게 볼 수 있어요</span></div>
- </div>
- <div class="scwrap">
-  <div class="scroller">
-     <div class="cd fit" style="padding-bottom:14px"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="" src="assets/img_32.webp"></div></div>
-     <div class="cd fit" style="padding-bottom:14px"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="" src="assets/img_33.webp"></div></div>
-     <div class="cd fit" style="padding-bottom:14px"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="" src="assets/img_34.webp"></div></div>
-     <div class="cd fit" style="padding-bottom:14px"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="" src="assets/img_35.webp"></div></div>
-     <div class="cd fit" style="padding-bottom:14px"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="" src="assets/img_36.webp"></div></div>
-     <div class="cd fit" style="padding-bottom:14px"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="" src="assets/img_37.webp"></div></div>
-     <div class="cd fit" style="padding-bottom:14px"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="" src="assets/img_38.webp"></div></div>
-     <div class="cd fit" style="padding-bottom:14px"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="" src="assets/img_39.webp"></div></div>
-  </div>
+<section class="flow" id="flow">
+ <div class="w">
+  <div class="kick">HOW IT WORKS</div>
+  <h3>문의부터 첫 상담까지<br>이렇게 진행돼요</h3>
+  <ol class="fsteps">
+   <li><b>01</b><div><strong>카톡으로 한 줄</strong><span>지금 상황만 남겨주세요. 15분 무료 통화로 될지 안 될지부터 말씀드려요.</span></div></li>
+   <li><b>02</b><div><strong>1:1 컨설팅 시작</strong><span>78장 정석 리딩 · 계정 세팅 · 문의 오는 글쓰기 · 손님 응답까지 같이 잡아요.</span></div></li>
+   <li><b>03</b><div><strong>첫 문의 → 첫 상담</strong><span>글 올리고 반응이 오면, 첫 답장부터 결제·예약까지 붙어서 봐드려요.</span></div></li>
+   <li><b>04</b><div><strong>단가 올리고 단골 만들기</strong><span>20분 3만원에서 연장·재상담까지. 손님은 내 계정에 쌓입니다.</span></div></li>
+  </ol>
  </div>
 </section>
 
-<section class="cw pay">
- <div class="w chd">
-  <div class="kick rv"><em>02</em>수익</div>
-  <h3 data-rv>실제로 들어온 돈</h3>
-  <p data-rv><b style="color:#fff">역대 최고였던 9월, 페이머니로만 1,112만원 받았습니다.</b><br>타로 상담 수익만 받는 전용 계좌 내역이에요. 다른 계좌로 받은 건 빠져 있어요.</p>
-  
- </div>
- <div class="scwrap">
-  <div class="scroller">
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="2026년 9월 페이머니 입금 캘린더" src="assets/img_40.webp"></div><div class="lb"><b>9월 1,112만원 · 역대 최고</b><s>타로 상담 전용 계좌 · 페이머니</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="카카오페이 입금 내역 9월 22일" src="assets/img_41.webp"></div><div class="lb"><b>9월 22일</b><s>카카오페이 입금 내역</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="카카오페이 입금 내역 9월 18일 → 19일" src="assets/img_42.webp"></div><div class="lb"><b>9월 18일 → 19일</b><s>카카오페이 입금 내역</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="카카오페이 입금 내역 9월 17일 → 18일" src="assets/img_43.webp"></div><div class="lb"><b>9월 17일 → 18일</b><s>카카오페이 입금 내역</s></div></div>
-  </div>
- </div>
-</section>
-
-
-
-<section class="cw rev">
- <div class="w chd">
-  <div class="kick rv"><em>03</em>진행</div>
-  <h3 data-rv>문의부터 후기까지</h3>
-  <p data-rv>상담은 이런 순서로 진행됩니다.<br>선입금 예약제로 받고 있어요.</p>
-  
- </div>
- <div class="scwrap">
-  <div class="scroller">
-     <div class="cd fit"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="" src="assets/img_44.webp"></div><div class="lb"><b>가격 문의</b><s>① 문의</s></div></div>
-     <div class="cd fit"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="" src="assets/img_45.webp"></div><div class="lb"><b>예약</b><s>② 예약</s></div></div>
-     <div class="cd fit"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="" src="assets/img_46.webp"></div><div class="lb"><b>송금 완료</b><s>③ 결제</s></div></div>
-     <div class="cd fit"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="" src="assets/img_47.webp"></div><div class="lb"><b>10분 더 연장이 가능한가요?</b><s>④ 상담 중</s></div></div>
-     <div class="cd fit"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="" src="assets/img_48.webp"></div><div class="lb"><b>지금까지 본 것 중에 최고였어요</b><s>⑤ 상담 직후</s></div></div>
-     <div class="cd fit"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="" src="assets/img_49.webp"></div><div class="lb"><b>도움 됐어요</b><s>⑥ 이후</s></div></div>
-  </div>
- </div>
-</section>
 
 <section class="cw stu">
  <div class="w chd">
-  <div class="kick rv"><em>04</em>수강생</div>
+  <div class="kick rv">수강생</div>
   <h3 data-rv>배우신 분들 수익 기록</h3>
   <p data-rv>전문가 교육이 아닌, 타로로 돈 버는 수익화 교육입니다.<span class="hi">육아 중인 경단맘, 직장 다니시는 분, 대학생.</span><span class="hi" style="margin-top:8px">3~5일 만에 첫 수익 낸 분부터, 월 1000만원 페이스로 가는 분까지.</span><small style="display:block;margin-top:10px;font-size:12px;line-height:1.6;opacity:.6">수강생 개인 기록이에요. 수익은 활동량과 상황에 따라 다르고, 같은 결과를 보장하지 않아요.</small></p>
   
@@ -1053,80 +899,16 @@ body{padding-top:38px}
      <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="1년간 3만원 벌던 분이 건당 5만원" src="assets/img_87.webp"></div><div class="lb"><i class="tg">건당 5만원</i><b>1년간 3만원 벌던 분, 이제 건당 5만원</b><s>2026.11.20 · 수강생 카톡</s></div></div>
      <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="손님 한 명에게 23만원" src="assets/img_85.webp"></div><div class="lb"><i class="tg">손님 한 명 23만원</i><b>1시간 50분 상담, 손님 한 명에게 23만원</b><s>2026.11.11 · 수강생 카톡</s></div></div>
      <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="계정 만든 지 4일 만에 첫 5만원" src="assets/img_50.webp"></div><div class="lb"><i class="tg">4일 첫 수익</i><b>"계정 만든지 4일차에 이럴수가" 첫 5만원</b><s>2026.11.01 · 수강생 카톡</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="이번 손님도 연장, 오늘 하루 30만원" src="assets/img_51.webp"></div><div class="lb"><i class="tg">하루 30만원</i><b>"대박 이번 손님도 연장" 오늘 하루 30만원</b><s>2026.10.30 · 수강생 카톡</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="이번 주엔 올 거라 했는데 진짜 왔어요" src="assets/img_52.webp"></div><div class="lb"><i class="tg">첫 손님</i><b>"이번 주엔 올 거라 했는데 진짜 왔어요" 첫 상담 5만원</b><s>2026.10.29 · 수강생 카톡</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="육아 중, 시작 하루 만에 문의 → 첫 수익 3만원" src="assets/img_53.webp"></div><div class="lb"><i class="tg">시작 하루 만에 첫 수익</i><b>육아 중, 시작 하루 만에 문의 → 첫 수익 3만원</b><s>2026.10.20 · 수강생 카톡</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="알려준 대로 세팅 → 첫 상담 5만원" src="assets/img_54.webp"></div><div class="lb"><i class="tg">세팅하자마자 첫 상담</i><b>알려준 대로 세팅 → 첫 상담 5만원</b><s>2026.10.20 · 수강생 카톡</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt=""문의 하나 더요" 밤 11시에 들어온 문의" src="assets/img_55.webp"></div><div class="lb"><i class="tg">밤 11시에도 또 문의</i><b>"문의 하나 더요" 밤 11시에 들어온 문의</b><s>수강생 카톡</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="재상담 입금에 연장까지 7만 5천원" src="assets/img_56.webp"></div><div class="lb"><i class="tg">재상담에 연장까지</i><b>다시 온 손님, 연장까지 7만 5천원</b><s>2026.10.18 · 수강생 카톡</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="하루 문의 7건" src="assets/img_57.webp"></div><div class="lb"><i class="tg">하루 문의 7건</i><b>글 올리자마자 문의 7건</b><s>2026.10.13 · 수강생 카톡 채팅방</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="배운 지 7일, 하루 9만원" src="assets/img_58.webp"></div><div class="lb"><i class="tg">7일 만에 하루 9만원</i><b>타로 리딩부터 배운 지 7일, 하루 9만원</b><s>2026.10.12 · 상담 3건 입금</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="타로 처음, 5일 만에 10만원 입금" src="assets/img_59.webp"></div><div class="lb"><i class="tg">3~5일 첫 수익</i><b>타로 처음, 5일 만에 10만원 수익화</b><s>2026.10.06 · 글 올리니까 바로 입금</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="7월에 타로 처음 배운 수강생 9월 24일 하루 95만원" src="assets/img_60.webp"></div><div class="lb"><i class="tg">두 달 만에 하루 95만원</i><b>7월에 타로 처음 → 9월 24일 하루 95만원</b><s>타로 리딩부터 배운 수강생 · 페이머니 내역</s></div></div>
      <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="수강생 9월 첫째 주 페이머니 입금 내역" src="assets/img_61.webp"></div><div class="lb"><i class="tg">월 1000만원 페이스</i><b>일주일 만에 627만원, 하루 최고 146만원</b><s>2026.09 첫째 주 · 수강생 페이머니 내역</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="" src="assets/img_62.webp"></div><div class="lb"><i class="tg">두 달 300만원</i><b>0원 계좌에서 2달 만에 300만원</b><s>7월 시작 · 수강생 입금 내역</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="" src="assets/img_63.webp"></div><div class="lb"><i class="tg">첫날 문의</i><b>첫날부터 상담 문의</b><s>수강생 실제 대화</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="" src="assets/img_64.webp"></div><div class="lb"><i class="tg">단가 10만원</i><b>한 건에 10만원</b><s>수강생 단가 인상 기록</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="" src="assets/img_65.webp"></div><div class="lb"><b>한 달 정산 캘린더</b><s>수강생 수익 기록</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="" src="assets/img_66.webp"></div><div class="lb"><i class="tg">한 달 100만원+</i><b>한 달 120만원</b><s>수강생 정산 기록</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="" src="assets/img_67.webp"></div><div class="lb"><b>밤사이 문의 30개</b><s>글 올린 다음 날</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="" src="assets/img_68.webp"></div><div class="lb"><b>재상담 · 단골</b><s>수강생 기록</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="수강생 5월·7월 정산 달력" src="assets/img_69.webp"></div><div class="lb"><i class="tg">매달 꾸준히</i><b>5월 · 7월 정산, 0원인 날이 없어요</b><s>같은 수강생 · 두 달 페이머니 달력</s></div></div>
      </div>
- </div>
-</section>
-
-<section class="cw stu fbk">
- <div class="w chd">
-  <div class="kick rv"><em>05</em>피드백</div>
-  <h3 data-rv>혼자 하라고<br>두지 않아요</h3>
-  <p data-rv>첫 문의 답장부터 글 수정, 상담 연장까지<br>이렇게 같이 해요.<small style="display:block;margin-top:10px;font-size:12px;line-height:1.6;opacity:.6">수강생 이름과 피드백 내용은 가렸어요.</small></p>
- </div>
- <div class="scwrap">
-  <div class="scroller">
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="피드백 무제한" src="assets/img_89.webp"></div><div class="lb"><i class="tg">피드백 무제한</i><b>"언제까지 피드백 해주시나요?" "무제한이에용!"</b><s>수강생 카톡</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="확신이 서요" src="assets/img_90.webp"></div><div class="lb"><i class="tg">계정 같이 보기</i><b>"확신이 더 많이 서는 거 같아요"</b><s>운영 중인 계정 같이 보기</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="첫 문의, 뭐라고 답하죠?" src="assets/img_70.webp"></div><div class="lb"><i class="tg">첫 문의</i><b>"머라하지용..?" 첫 문의 답장</b><s>수강생 카톡</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" style="align-self:center" alt="글 구성 같이 잡기" src="assets/img_71.webp"></div><div class="lb"><i class="tg">글 구성</i><b>"하고 싶은 말은 이만큼인데"</b><s>홍보 글 같이 잡기</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" style="align-self:flex-end" alt="밤 10시 45분 글 수정" src="assets/img_72.webp"></div><div class="lb"><i class="tg">글 수정</i><b>"완전 핵심을 찔러주시네요"</b><s>밤 10시 45분 피드백</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="결제·예약 답장 다듬기" src="assets/img_73.webp"></div><div class="lb"><i class="tg">예약 답장</i><b>결제·예약 답장, 이렇게 다시 보내요</b><s>손님 응대 코칭</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" style="align-self:flex-end" alt="상담 중 실시간 코칭" src="assets/img_74.webp"></div><div class="lb"><i class="tg">연장 코칭</i><b>"그래야 연장이 나와요"</b><s>상담 중 실시간 코칭</s></div></div>
-     <div class="cd top"><div class="im"><div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg></div><img decoding="async" loading="lazy" alt="밤 12시, 바로 전화 피드백" src="assets/img_75.webp"></div><div class="lb"><i class="tg">전화 피드백</i><b>"지금용!" 밤 12시 바로 전화</b><s>10월 23일 · 전화 피드백</s></div></div>
-  </div>
- </div>
-</section>
-
-<section class="pick">
- <div class="w">
-  <div class="kick rv">WHERE TO GO</div>
-  <h3 data-rv>혼자 하니까<br>잘 안 되죠.</h3>
-  <p class="lead" data-rv>지금 상태에 맞는 걸 골라주세요.</p>
-  <div class="rows">
-   <a class="row rv d1" href="https://pf.kakao.com/_lvxedX/chat">
-    <span class="rn">01</span>
-    <div class="rt">
-     <b>타로 부업 무료상담</b>
-     <span>지금 상황 보고 될지 안 될지부터 말씀드려요 · 무료</span>
-    </div>
-    <svg class="ch" viewBox="0 0 24 24" fill="none" stroke="#5d5c56" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-   </a>
-   <a class="row rv d2" href="https://pf.kakao.com/_lvxedX/chat">
-    <span class="rn">02</span>
-    <div class="rt">
-     <b>강의가 아닌 1:1 밀착 컨설팅</b>
-     <span>빠른 수익화 · 한 달 150만원 세팅 목표 · 1:1이라 한 달 3명만 받아요</span>
-    </div>
-    <svg class="ch" viewBox="0 0 24 24" fill="none" stroke="#5d5c56" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-   </a>
-  </div>
  </div>
 </section>
 
 <section class="fin">
  <div class="w">
-  <h2 data-rv>뭘 골라야 할지<br>모르겠으면</h2>
-  <p data-rv>그냥 물어보세요. 지금 상태 보고<br>맞는 걸 말씀드릴게요.</p>
-  <a class="kko rv d2" href="https://pf.kakao.com/_lvxedX/chat">카카오톡으로 문의하기</a>
+  <h2 data-rv>현재 상황<br>15분 무료통화상담 신청</h2>
+  <p data-rv>지금 상황만 남겨주세요.<br>될지 안 될지부터 바로 말씀드릴게요.</p>
+  <a class="kko rv d2" href="https://pf.kakao.com/_lvxedX/chat">카카오톡으로 무료상담 신청하기</a>
  </div>
 </section>
 
