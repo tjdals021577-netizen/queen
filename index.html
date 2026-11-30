@@ -669,6 +669,7 @@ s();addEventListener('resize',s);addEventListener('orientationchange',function()
 body{padding-top:38px}
 .fqs{text-align:center;font-size:13px;font-weight:700;color:#f5f1e6;margin:0 auto 7px;letter-spacing:-.03em}
 .fqs b{color:#ffd76a;font-weight:900}
+.tst{bottom:calc(112px + env(safe-area-inset-bottom))!important}
 @media(max-width:360px){.fqb{font-size:12px}}
 </style>
 </head>
@@ -1448,6 +1449,69 @@ function to(k){t.dispatchEvent(new Event('pointerdown'));t.scrollTo({left:k?c[k]
 w.querySelector('.next').addEventListener('click',function(){to(Math.min(idx()+1,c.length-1));});
 w.querySelector('.prev').addEventListener('click',function(){to(Math.max(idx()-1,0));});
 })();</script>
+<style>
+.tst{position:fixed;left:10px;right:10px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:75;max-width:430px;margin:0 auto;
+ display:flex;align-items:center;gap:12px;padding:12px 12px 14px 12px;border-radius:16px;overflow:hidden;
+ background:linear-gradient(135deg,#2a2213 0%,#17161b 55%);border:1.5px solid #e8c87a;
+ box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 0 4px rgba(232,200,122,.12);color:#f5f1e6;cursor:pointer;
+ opacity:0;transform:translateY(30px) scale(.94);pointer-events:none;transition:opacity .3s ease,transform .55s cubic-bezier(.2,1.5,.4,1)}
+.tst.on{opacity:1;transform:none;pointer-events:auto}
+.tst.on .tth{animation:tstPop .6s .25s cubic-bezier(.2,1.6,.4,1) both}
+.tst .tth{flex:0 0 auto;width:54px;height:54px;border-radius:11px;overflow:hidden;background:#000;border:1px solid rgba(232,200,122,.45);position:relative}
+.tst .tth img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.tst .tth.ic{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0e0d11;border-color:rgba(232,200,122,.45)}.tst .tth.ic b{font-family:Georgia,'Times New Roman',serif;font-size:27px;line-height:1;font-weight:900;color:#ffd76a}.tst .tth.ic span{font-size:10px;color:#9a978d;margin-top:2px;letter-spacing:.02em}
+.tst .tt{flex:1;min-width:0;letter-spacing:-.03em}
+.tst .tt small{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#c9b98f;font-weight:600}
+.tst .tt small i{width:7px;height:7px;border-radius:50%;background:#ff5a4e;box-shadow:0 0 0 0 rgba(255,90,78,.7);animation:tstDot 1.5s infinite}
+.tst .tt strong{display:block;font-size:18.5px;line-height:1.25;font-weight:900;margin-top:3px;color:#fff}
+.tst .tt strong b{color:#ffd76a}
+.tst .tt em{display:block;font-style:normal;font-size:11.5px;color:#9a978d;margin-top:3px}
+.tst .tx{position:absolute;top:6px;right:8px;border:0;background:none;color:#7a776e;font-size:14px;padding:4px;cursor:pointer}
+.tst .tbar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,#ffd76a,#e8a93a);transform-origin:left;transform:scaleX(0)}
+.tst.on .tbar{animation:tstBar 5.5s linear forwards}
+@keyframes tstBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes tstPop{0%{transform:scale(.6) rotate(-6deg)}100%{transform:none}}
+@keyframes tstDot{70%{box-shadow:0 0 0 7px rgba(255,90,78,0)}100%{box-shadow:0 0 0 0 rgba(255,90,78,0)}}
+@media(prefers-reduced-motion:reduce){.tst,.tst *{transition:none!important;animation:none!important}}
+</style>
+<div class="tst" id="tst" role="status" aria-live="polite"><div class="tth" id="tsth"></div><div class="tt" id="tstt"></div><button class="tx" id="tstx" aria-label="닫기">✕</button><div class="tbar"></div></div>
+<script>
+/* ===== 실제 기록 알림 — 새 기록이 생기면 여기만 고치세요 ===== */
+var TOAST = {
+  seatsLeft: 3,          // 11월 기수 남은 자리 (0이면 자리 알림은 안 뜸)
+  items: [
+    { date: '10월 31일 · 수강생', text: '하루 <b>67만원</b> 달성', go: 'img[alt="8일 만에 하루 67만원"]', card: '.oc' },
+    { date: '11월 1일 · 수강생',  text: '4일 만에 <b>첫 5만원</b>', go: 'img[alt="계정 만든 지 4일 만에 첫 5만원"]' },
+    { date: '10월 30일 · 수강생', text: '하루 <b>30만원</b>, 손님 또 연장', go: 'img[alt="이번 손님도 연장, 오늘 하루 30만원"]' }
+  ]
+};
+(function(){
+ var T=TOAST,list=T.items.slice();
+ if(T.seatsLeft>0) list.splice(2,0,{date:'11월 기수 1:1 컨설팅',text:'남은 자리 <b>'+T.seatsLeft+'자리</b>',go:'.pick',icon:'<b>'+T.seatsLeft+'</b><span>자리</span>',sub:'눌러서 상담 신청하기 ›'});
+ var el=document.getElementById('tst'),tt=document.getElementById('tstt'),th=document.getElementById('tsth'),x=document.getElementById('tstx');
+ var MAX=3,shown=0,cur=null,stop=false,timer;
+ try{ if(sessionStorage.getItem('tstOff')) return; }catch(e){}
+ function show(){
+  if(stop||shown>=MAX) return;
+  var ov=document.getElementById('ov'); if(ov&&ov.classList.contains('on')){timer=setTimeout(show,4000);return;}
+  cur=list[shown%list.length]; shown++;
+  var img=cur.go&&document.querySelector(cur.go);
+  if(cur.icon||!img||img.tagName!=='IMG'){ th.className='tth ic'; th.innerHTML=cur.icon||''; }
+  else { th.className='tth'; th.innerHTML='<img alt="" src="'+img.src+'">'; }
+  tt.innerHTML='<small><i></i>'+cur.date+' · 실제 기록</small><strong>'+cur.text+'</strong><em>'+(cur.sub||'눌러서 캡처 보기 ›')+'</em>';
+  el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  if(navigator.vibrate&&shown===1){try{navigator.vibrate(30);}catch(_){}}
+  timer=setTimeout(function(){ el.classList.remove('on'); timer=setTimeout(show,8000); },5500);
+ }
+ el.addEventListener('click',function(e){
+  if(e.target===x) return;
+  var t=cur&&document.querySelector(cur.card||cur.go); if(t){ var c=t.closest('.cd,.oc,section')||t; c.scrollIntoView({behavior:'smooth',block:'center'}); }
+  el.classList.remove('on');
+ });
+ x.addEventListener('click',function(e){ e.stopPropagation(); stop=true; clearTimeout(timer); el.classList.remove('on'); try{sessionStorage.setItem('tstOff','1');}catch(_){} });
+ timer=setTimeout(show,3500);
+})();
+</script>
 
 <script>
 var FREE_LEFT = 3; // 오늘 남은 무료 상담 자리 (0이면 "오늘 마감"으로 바뀜)
