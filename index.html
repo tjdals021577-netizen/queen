@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08080a">
+<!-- 웹폰트: Pretendard(가변·글자별 서브셋) 자체 호스팅 — 외부 CSS 왕복 없이 첫 화면을 먼저 그린다 -->
+<link rel="stylesheet" href="assets/pretendard.css">
+<!-- 첫 화면 카드 이미지: 가장 먼저 받아 LCP를 앞당긴다 -->
+<link rel="preload" as="image" href="assets/img_01_hero.webp" fetchpriority="high">
 <!-- Danggeun Market Code -->
 <script>
 
@@ -76,7 +80,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, documen
 })();
 </script>
 <!-- End Google Analytics 4 + Microsoft Clarity -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<!-- Pretendard는 위에서 assets/pretendard.css(자체 호스팅)로 불러온다 -->
 <!-- ── 검색(SEO) : 구글 서치콘솔·네이버 서치어드바이저 소유확인 + 제목·설명·공유 카드 ── -->
 <meta name="google-site-verification" content="h0mJJWkGF8hnod4fZ3tuIW2BPxyS6ctnlvTnZSSCG94" />
 <meta name="naver-site-verification" content="f8de23583af6597066503d2848b36bd25ab87be8" />
@@ -460,7 +464,9 @@ document.addEventListener('DOMContentLoaded',function(){
 .e0c{margin-top:26px;font-size:16.5px;line-height:1.75;color:#f5f3ee;font-weight:600;letter-spacing:-.02em}.e0c b{color:#c9a961;font-weight:900}
 .e0l.on div{opacity:1;transform:none}.e0l.on div:nth-child(2){transition-delay:.15s}.e0l.on div:nth-child(3){transition-delay:.3s}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&text=%EC%9E%90%EA%B2%A9%EC%A6%9D%20" rel="stylesheet">
+<!-- 자격증 글씨용 세리프 3자만: 렌더링을 막지 않도록 비동기로 받는다 -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&text=%EC%9E%90%EA%B2%A9%EC%A6%9D%20&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&text=%EC%9E%90%EA%B2%A9%EC%A6%9D%20&display=swap" rel="stylesheet"></noscript>
 <style>
 .certs{height:250px!important;max-width:420px}
 .cert{width:142px!important;height:196px!important;margin-left:-71px!important;border-radius:3px!important;padding:7px!important;background-color:#f6efdc!important;background-image:radial-gradient(circle at 50% 34%,rgba(201,168,92,.13) 0 30%,transparent 31%),repeating-linear-gradient(45deg,rgba(160,130,60,.06) 0 1px,transparent 1px 5px)!important;border:1px solid #cdb67a!important;box-shadow:0 18px 40px rgba(0,0,0,.55)!important;color:#3a3120}
@@ -711,9 +717,9 @@ body{padding-top:38px}
 
 
 <section class="hero0">
- <img class="h0bg" src="assets/img_01.webp" alt="" aria-hidden="true">
+ <img class="h0bg" src="assets/img_01_hero.webp" width="320" height="549" fetchpriority="high" alt="" aria-hidden="true">
  <div class="w">
-  <img class="h0prof" src="assets/img_02.webp" alt="퀸퀸 타로 강사">
+  <img class="h0prof" src="assets/img_02_opt.webp" width="192" height="192" fetchpriority="high" decoding="async" alt="퀸퀸 타로 강사">
   <div class="h0brand">업메리<span>93년생 · 타로심리상담사 1급</span></div>
   <h1 class="h0h" style="word-break:keep-all">타로는 배워도,<br>대부분 <em>'손님'</em>이 없어서<br>접습니다.</h1>
   <p class="h0kick">20분 상담 3만 원, 하루 40분이면<br><span class="h0won">월 <b>150만원</b></span></p>
@@ -749,7 +755,7 @@ body{padding-top:38px}
    <div class="deck rv d2" id="deck">
     <div class="dks">
     <div class="ring" id="ring">
-     <div class="dk"><img src="assets/img_03.webp" alt="2026년 9월 페이머니 입금 캘린더"><span>2026년 9월 · 타로 상담 전용 계좌</span></div>
+     <div class="dk"><img decoding="async" src="assets/img_03.webp" alt="2026년 9월 페이머니 입금 캘린더"><span>2026년 9월 · 타로 상담 전용 계좌</span></div>
      <div class="dk"><img loading="lazy" decoding="async" src="assets/img_04.webp" alt="카카오페이 입금 내역 9월 24일 → 25일"><span>9월 24일 → 25일</span></div>
      <div class="dk"><img loading="lazy" decoding="async" src="assets/img_06.webp" alt="카카오페이 입금 내역 9월 22일 → 23일"><span>9월 22일 → 23일</span></div>
     </div>
