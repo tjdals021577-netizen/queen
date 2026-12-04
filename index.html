@@ -4,12 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08080a">
-<!-- 웹폰트: Pretendard(가변·페이지 글자만 서브셋) 자체 호스팅 — 외부 CSS 왕복 없이 첫 화면을 먼저 그린다 -->
-<link rel="preload" href="assets/fonts/pretendard-page.woff2" as="font" type="font/woff2" crossorigin>
+<!-- 웹폰트: Pretendard 굵기별 서브셋 자체 호스팅(외부 CSS 왕복 없음). 첫 화면 제목 굵기(900)만 미리 받는다 -->
+<link rel="preload" href="assets/fonts/pretendard-900.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Pretendard(가변) — 이 랜딩에 쓰인 글자만 담은 서브셋 1개(약 99KB). 원본 orioncactus/pretendard v1.3.9, SIL OFL 1.1 */
-@font-face{font-family:'Pretendard';font-style:normal;font-display:swap;font-weight:45 920;
- src:url(assets/fonts/pretendard-page.woff2) format('woff2')}
+/* Pretendard 자체 호스팅 — 이 랜딩에 쓰인 글자만 담은 굵기별 서브셋 6개(약 246KB).
+   원본 orioncactus/pretendard v1.3.9, SIL OFL 1.1 */
+@font-face{font-family:'Pretendard';font-style:normal;font-display:swap;font-weight:400;
+ src:url(assets/fonts/pretendard-400.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-style:normal;font-display:swap;font-weight:500;
+ src:url(assets/fonts/pretendard-500.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-style:normal;font-display:swap;font-weight:600;
+ src:url(assets/fonts/pretendard-600.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-style:normal;font-display:swap;font-weight:700;
+ src:url(assets/fonts/pretendard-700.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-style:normal;font-display:swap;font-weight:800;
+ src:url(assets/fonts/pretendard-800.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-style:normal;font-display:swap;font-weight:900;
+ src:url(assets/fonts/pretendard-900.woff2) format('woff2')}
 </style>
 <!-- 첫 화면 카드 이미지: 가장 먼저 받아 LCP를 앞당긴다 -->
 <link rel="preload" as="image" href="assets/img_01_hero.webp" fetchpriority="high">
