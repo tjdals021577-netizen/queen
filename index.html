@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08080a">
-<!-- 웹폰트: Pretendard(가변·글자별 서브셋) 자체 호스팅 — 외부 CSS 왕복 없이 첫 화면을 먼저 그린다 -->
+<!-- 웹폰트: Pretendard(가변·페이지 글자만 서브셋) 자체 호스팅 — 외부 CSS 왕복 없이 첫 화면을 먼저 그린다 -->
+<link rel="preload" href="assets/fonts/pretendard-page.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/pretendard.css">
 <!-- 첫 화면 카드 이미지: 가장 먼저 받아 LCP를 앞당긴다 -->
 <link rel="preload" as="image" href="assets/img_01_hero.webp" fetchpriority="high">
