@@ -96,6 +96,41 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, documen
 })();
 </script>
 <!-- End Google Analytics 4 + Microsoft Clarity -->
+<!-- Meta Pixel (업메리-데이터세트 · 1103601399507136)
+     기록: 페이지 로드 PageView → 카카오채널 문의 클릭 Lead(아래 훅에서 기존 karrotGoKakao에 얹어 발사) -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1103601399507136');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+ src="https://www.facebook.com/tr?id=1103601399507136&ev=PageView&noscript=1"></noscript>
+<script>
+/* Meta Pixel Lead — 기존 당근 코드(karrotGoKakao)는 그대로 두고 그 위에 한 겹 덧씌워
+   카톡 링크·배너 클릭 모두 Lead로 기록(GA4 훅과 같은 방식, 서로의 래퍼를 깨지 않는다) */
+(function(){
+  function hook(){
+    if (window.__fbLeadHooked) return;                 /* 한 번만 감싸 Lead 중복 발사 없음 */
+    var orig = window.karrotGoKakao;
+    if (typeof orig !== "function") return;
+    var w = function(){
+      try{ if (typeof window.fbq === "function") window.fbq("track", "Lead"); }catch(e){}
+      return orig.apply(this, arguments);
+    };
+    w.__fb = true; window.karrotGoKakao = w; window.__fbLeadHooked = true;
+  }
+  document.addEventListener("DOMContentLoaded", hook);
+  window.addEventListener("load", hook);
+})();
+</script>
+<!-- End Meta Pixel -->
 <!-- Pretendard는 head 위쪽에서 자체 호스팅(@font-face 인라인)으로 불러온다 -->
 <!-- ── 검색(SEO) : 구글 서치콘솔·네이버 서치어드바이저 소유확인 + 제목·설명·공유 카드 ── -->
 <meta name="google-site-verification" content="h0mJJWkGF8hnod4fZ3tuIW2BPxyS6ctnlvTnZSSCG94" />
