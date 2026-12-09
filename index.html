@@ -838,7 +838,7 @@ body{padding-top:38px}
   <h3 class="vsl-h">타로 부업 알아보기 전,<br>이 영상 안 보면 <em>돈 두 번</em> 씁니다</h3>
   <div class="vslt">
    <div class="vslv">
-    <video id="vslv" controls playsinline preload="metadata" poster="assets/vsl-poster.jpg" width="576" height="1024" aria-label="전아영 강사 인사 영상 3분 47초">
+    <video id="vslv" playsinline preload="metadata" poster="assets/vsl-poster.jpg" width="576" height="1024" aria-label="전아영 강사 인사 영상 3분 47초">
      <source src="assets/ayoung-vsl.mp4" type="video/mp4">
     </video>
     <button class="vslbtn" id="vslbtn" type="button" aria-label="전아영 강사 영상 재생 (3분 47초)">
@@ -862,7 +862,7 @@ body{padding-top:38px}
   if(p&&p.catch) p.catch(function(){});
  }
  b.addEventListener('click',function(e){ e.preventDefault(); start(); });
- v.addEventListener('play',function(){ b.classList.add('off'); });
+ v.addEventListener('play',function(){ b.classList.add('off'); v.controls=true; });
 })();
 </script>
 
