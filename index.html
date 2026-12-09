@@ -890,7 +890,6 @@ body{padding-top:38px}
     </button>
    </div>
   </div>
-  <p class="vsl-cap">얼굴·목소리로 한 번 보고 나면,<br>그 아래 증거들은 훨씬 쉽게 믿깁니다.</p>
  </div>
 </section>
 
@@ -906,6 +905,58 @@ body{padding-top:38px}
  }
  b.addEventListener('click',function(e){ e.preventDefault(); start(); });
  v.addEventListener('play',function(){ b.classList.add('off'); v.controls=true; });
+})();
+</script>
+
+<!-- GA4 VSL 영상 시청률 — vsl_play / vsl_25 / vsl_50 / vsl_75 / vsl_complete (세션당 각 1회)
+     · 재생 시작 1회, 진행률 25·50·75·95%(또는 ended) 도달 1회씩 GA4로 전송, Clarity에는 진행 단계 태그
+     · 기존 GA4·Clarity·당근 픽셀·Meta 픽셀·카톡 CTA·네이버 전환 코드는 건드리지 않고 이 블록만 추가 -->
+<script>
+(function(){
+ var v = document.getElementById('vslv');
+ if (!v) return;
+
+ function send(name, params){
+  try{ if (typeof gtag === 'function') gtag('event', name, params); }catch(e){}
+ }
+ function clarityTag(name){
+  try{ if (window.clarity){ clarity('set','vsl_progress', name); clarity('event', name); } }catch(e){}
+ }
+ var c = '';
+ try{ var k = JSON.parse(sessionStorage.getItem('um_utm') || '{}'); c = k.utm_content || ''; }catch(e){}
+ function dur(){ return Math.round((v.duration && isFinite(v.duration)) ? v.duration : 0); }
+
+ var played = false, t25 = false, t50 = false, t75 = false, done = false, lastPct = 0;
+
+ function mark(name, pct){
+  send(name, { content: c, percent: Math.round(pct || 0), video_duration: dur(), page: location.pathname });
+  clarityTag(name);
+ }
+
+ /* 1) 재생 시작 — 세션당 1회(일시정지 후 다시 재생해도 중복 없음) */
+ v.addEventListener('play', function(){
+  if (played) return;
+  played = true;
+  send('vsl_play', { content: c, video_duration: dur(), page: location.pathname });
+  clarityTag('vsl_play');
+ });
+
+ /* 2) 진행률 구간 — currentTime / duration 기준, 구간마다 1회 */
+ function tick(){
+  if (!v.duration || !isFinite(v.duration)) return;
+  var p = v.currentTime / v.duration * 100;
+  var jumped = p - lastPct > 10;        /* 앞으로 건너뛴 구간은 시청으로 치지 않음 */
+  lastPct = p;
+  if (jumped) return;
+  if (p >= 25 && !t25){ t25 = true; mark('vsl_25', p); }
+  if (p >= 50 && !t50){ t50 = true; mark('vsl_50', p); }
+  if (p >= 75 && !t75){ t75 = true; mark('vsl_75', p); }
+  if (p >= 95 && !done){ done = true; mark('vsl_complete', p); }
+ }
+ v.addEventListener('timeupdate', tick);
+
+ /* 3) 끝까지 — ended도 완주 1회 */
+ v.addEventListener('ended', function(){ if (!done){ done = true; mark('vsl_complete', 100); } });
 })();
 </script>
 
