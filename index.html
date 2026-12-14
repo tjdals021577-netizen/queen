@@ -1038,9 +1038,23 @@ body{padding-top:38px}
   <div class="okick"><span class="olive">LIVE</span>수강생 장문 후기 · 지금 진행 중</div>
   <h3 class="oh">배우기 전엔 다들<br><em>똑같이 망설였어요</em></h3>
 
-  <div class="oswipe"><span class="oh2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.8a6 6 0 0 1-4.6-2.2L4.3 15a1.5 1.5 0 0 1 2.3-1.9L9 15"/></svg></span>옆으로 밀어서 다음 후기 <b class="ocnt"><i>1</i> / 2</b></div>
+  <div class="oswipe"><span class="oh2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.8a6 6 0 0 1-4.6-2.2L4.3 15a1.5 1.5 0 0 1 2.3-1.9L9 15"/></svg></span>옆으로 밀어서 다음 후기 <b class="ocnt"><i>1</i> / 3</b></div>
   <div class="owrap"><button class="onav prev" type="button" aria-label="이전 후기">‹</button><button class="onav next" type="button" aria-label="다음 후기">›</button>
   <div class="otrack">
+  <div class="oc">
+   <div class="otag">알바 병행 · 배움 느림 고민 · 1:1 피드백</div>
+   <div class="obig">알바 시급 1만 원 대신,<br><em>40분 타로 한 건에 7만 원</em></div>
+   <p class="osub">"제가 배움 느려서요..ㅋ 했는데 제가 되네요!"</p>
+   <ol class="otl">
+    <li><span>12.14 10:18</span><b>점심 알바 때문에 미루려던 7만 원 예약</b></li>
+    <li><span>12.14 10:27</span><b>40분 상담 70,000원 입금 완료</b></li>
+    <li><span>12.14 18:09</span><b>1:1 리딩 피드백 → "반복 질문 고치겠습니다"</b></li>
+    <li class="g"><span>12.14 18:11</span><b>"남편한테 자랑해야겠어요~ㅋ"</b></li>
+   </ol>
+   <div class="oq"><div class="oqt">오늘 점심 알바 때문에 7만 원 상담을 내일로 미루려던 분이었어요. "오늘 점심은 안 될 것 같아요ㅜㅜ" 하시길래 퇴근 후 시간으로 잡았고, 그날 바로 상담이 들어갔습니다.<br><br>10:26에 "선생님 입금하셨어요" 하시고, 10:27 <b style="color:#e8c87a">40분 상담 70,000원</b>이 오픈채팅 송금으로 들어왔어요.<br><br>저녁 1:1 리딩 피드백에서는 같은 말을 반복하는 부분을 짚었더니 "잘못 했습니다" 하시면서 <b>"반복적인 질문 하지 않고 보내겠습니다"</b> 하고 바로 고치겠다고 하셨습니다.<br><br>그리고 잠시 뒤, <b style="color:#e8c87a">"선생님 감사해요~ 7만원 벌었어요~^^~"</b><br>"남편한테 자랑해야겠어요~ㅋ"<br><br>"제가 배움 느려서요..ㅋㅋ" 하시길래 "느려도 돈 벌잖아요" 했더니, <b>"그러니까요~ 제가 되네요!ㅋ"</b> 하시더라고요. 조금 성취감이 생긴다고도 하셨어요.<br><br>알바 시급 1만 원과 40분 7만 원, 같은 시간인데 단가가 다르다는 걸 오늘 하루로 직접 확인하신 셈이에요.</div><button class="omore" type="button">후기 전체 보기 ⌄</button></div>
+   <div class="oth"><img loading="lazy" decoding="async" src="assets/img_95.webp" alt="알바 시급 1만원 vs 40분 7만원 예약 카톡"><img loading="lazy" decoding="async" src="assets/img_96.webp" alt="40분 상담 70,000원 입금 완료"><img loading="lazy" decoding="async" src="assets/img_97.webp" alt="선생님 감사해요 7만원 벌었어요"><img loading="lazy" decoding="async" src="assets/img_98.webp" alt="제가 배움 느려서요 그래도 제가 되네요"></div>
+   <p class="oth-n">원본 캡처 · 눌러서 크게 보기</p>
+  </div>
   <div class="oc">
    <div class="otag">육아맘 · 살림 병행 · 하루 2시간</div>
    <div class="obig">육아·살림하며 하루 2시간,<br><em>4일 만에 하루 13만원</em></div>
@@ -1501,7 +1515,7 @@ w.querySelector('.prev').addEventListener('click',function(){to(Math.max(idx()-1
 var TOAST = {
   seatsLeft: 3,          // 11월 기수 남은 자리 (0이면 자리 알림은 안 뜸)
   items: [
-    { date: '10월 31일 · 수강생', text: '하루 <b>67만원</b> 달성', go: 'img[alt="8일 만에 하루 67만원"]', card: '.oc' },
+    { date: '10월 31일 · 수강생', text: '하루 <b>67만원</b> 달성', go: 'img[alt="8일 만에 하루 67만원"]', card: 'img[alt="8일 만에 하루 67만원"]' },
     { date: '11월 1일 · 수강생',  text: '4일 만에 <b>첫 5만원</b>', go: 'img[alt="계정 만든 지 4일 만에 첫 5만원"]' },
     { date: '10월 30일 · 수강생', text: '하루 <b>30만원</b>, 손님 또 연장', go: 'img[alt="이번 손님도 연장, 오늘 하루 30만원"]' }
   ]
