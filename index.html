@@ -1558,6 +1558,167 @@ var FREE_LEFT = 3; // 오늘 남은 무료 상담 자리 (0이면 "오늘 마감
  t.addEventListener('click',function(){window.karrotGoKakao('https://pf.kakao.com/_lvxedX/chat')});t.style.cursor='pointer';
 })();
 </script>
+
+<script>
+/* 유입 채널 추적 + 30초 체크(퀴즈) CTA 배선 — 2026-12-24
+   · 기존 GA4(gtag)·Clarity·Meta 픽셀·당근 픽셀·카톡 핸들러는 건드리지 않고 이 블록만 덧붙인다.
+   · 진입 시 URL query(utm_source·utm_medium·utm_campaign·utm_content·utm_term·fbclid·gclid·n_media·src)
+     + document.referrer 로 유입 채널(daangn·meta·instagram·threads·naver·blog·direct)을 판별해 sessionStorage['um_inflow']에 저장.
+   · section.fin 검정 버튼과 #bar 노란 버튼(a[href*="upmerry-quiz.netlify.app"]) href를
+     https://upmerry-quiz.netlify.app/?src=<채널>&utm_source=…&utm_medium=…&utm_campaign=…&utm_content=…&fbclid=…&from=queen 으로 보강(초기 렌더 + 클릭 시).
+   · 클릭 시 GA4 quiz_cta_click(event_category:'funnel', cta_location:'fin'|'sticky_bar', src) +
+     기존 Meta Lead / 당근 Lead 전환을 클릭당 1회씩 발사. preventDefault·지연 없이 기본 이동 그대로. */
+(function(){
+  var QUIZ_BASE = 'https://upmerry-quiz.netlify.app/';
+  var STORE_KEY = 'um_inflow';
+  var ALIAS = {
+    daangn: ['daangn','danggeun','danggn','danggun','karrot','carrot','당근'],
+    meta: ['meta','facebook','fb','messenger'],
+    instagram: ['instagram','insta','ig'],
+    threads: ['threads','thread'],
+    naver: ['naver','n_media','nsearch'],
+    blog: ['blog','tistory','velog','brunch']
+  };
+  var CODE_LABEL = { daangn:'당근', meta:'메타', instagram:'인스타', threads:'스레드', naver:'네이버', blog:'블로그', direct:'직접' };
+  var PARAM_KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid','n_media'];
+
+  function matchChannel(raw){
+    var v = String(raw || '').trim().toLowerCase();
+    if (!v) return '';
+    for (var code in ALIAS){
+      var list = ALIAS[code];
+      for (var i = 0; i < list.length; i++){
+        if (v === list[i] || v.indexOf(list[i]) !== -1) return code;
+      }
+    }
+    return '';
+  }
+
+  function channelFromReferrer(ref){
+    if (!ref) return '';
+    var u;
+    try { u = new URL(ref); } catch (e) { return ''; }
+    var host = (u.hostname || '').toLowerCase();
+    if (!host) return '';
+    /* 아임웹(upmery.com) iframe 안에서 열린 경우: 부모 페이지 쿼리의 utm 으로 판별 */
+    if (/(^|\.)upmery\.com$/.test(host)) {
+      try {
+        var pq = u.searchParams;
+        return matchChannel(pq.get('src')) || matchChannel(pq.get('utm_source')) || '';
+      } catch (e) {}
+    }
+    if (/(^|\.)blog\.naver\.com$/.test(host) || /(tistory\.com|velog\.io|brunch\.co\.kr|blogspot\.)/.test(host)) return 'blog';
+    if (/(^|\.)naver\.com$/.test(host)) return 'naver';
+    if (/(daangn|karrotmarket|danggeun)\./.test(host)) return 'daangn';
+    if (/(^|\.)(instagram\.com|instagr\.am)$/.test(host)) return 'instagram';
+    if (/(^|\.)threads\.(net|com)$/.test(host)) return 'threads';
+    if (/(^|\.)(facebook\.com|fb\.com|messenger\.com)$/.test(host)) return 'meta';
+    return '';
+  }
+
+  function readQuery(){
+    var q;
+    try { q = new URLSearchParams(location.search); } catch (e) { return {}; }
+    var o = {};
+    ['src'].concat(PARAM_KEYS).concat(['from']).forEach(function(k){ var v = q.get(k); if (v) o[k] = String(v).trim(); });
+    return o;
+  }
+
+  var saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(STORE_KEY) || 'null'); } catch (e) {}
+  var qs = readQuery();
+  var hasQuery = Object.keys(qs).length > 0;
+  var inflow = null;
+
+  if (hasQuery) {
+    var ch = matchChannel(qs.src) || matchChannel(qs.utm_source) || matchChannel(qs.utm_medium);
+    if (!ch && qs.n_media) ch = 'naver';
+    if (!ch && qs.fbclid) ch = 'meta';
+    if (!ch) ch = channelFromReferrer(document.referrer);
+    if (!ch) ch = 'direct';
+    inflow = { src:'', from:'' };
+    PARAM_KEYS.forEach(function(k){ inflow[k] = qs[k] || ''; });
+    inflow.src = qs.src || '';
+    inflow.from = qs.from || '';
+    inflow.channel = ch;
+    inflow.label = CODE_LABEL[ch] || '직접';
+    inflow.referrer = document.referrer || '';
+    inflow.ts = Date.now();
+    try { sessionStorage.setItem(STORE_KEY, JSON.stringify(inflow)); } catch (e) {}
+  } else if (saved && saved.channel) {
+    inflow = saved;
+  } else {
+    var ch0 = channelFromReferrer(document.referrer) || 'direct';
+    inflow = { src:'', utm_source:'', utm_medium:'', utm_campaign:'', utm_content:'', utm_term:'', fbclid:'', gclid:'', n_media:'', from:'', channel: ch0, label: CODE_LABEL[ch0] || '직접', referrer: document.referrer || '', ts: Date.now() };
+    try { sessionStorage.setItem(STORE_KEY, JSON.stringify(inflow)); } catch (e) {}
+  }
+
+  function quizUrl(){
+    var parts = ['src=' + encodeURIComponent(inflow.channel || 'direct')];
+    PARAM_KEYS.forEach(function(k){
+      var v = inflow[k];
+      if (v !== undefined && v !== null && String(v).trim() !== '') parts.push(k + '=' + encodeURIComponent(String(v).trim()));
+    });
+    parts.push('from=queen');
+    return QUIZ_BASE + '?' + parts.join('&');
+  }
+
+  function quizLinks(){ return Array.prototype.slice.call(document.querySelectorAll('a[href*="upmerry-quiz.netlify.app"]')); }
+  function refreshLinks(){
+    var url = quizUrl();
+    quizLinks().forEach(function(a){ a.setAttribute('href', url); });
+  }
+  refreshLinks();
+  document.addEventListener('DOMContentLoaded', refreshLinks);
+  window.addEventListener('load', refreshLinks);
+
+  var lastFiredAt = 0;
+  document.addEventListener('click', function(e){
+    var el = e.target;
+    while (el && el !== document && !(el.tagName === 'A')) el = el.parentNode;
+    if (!el || el === document || el.tagName !== 'A') return;
+    var href = el.getAttribute('href') || '';
+    if (href.indexOf('upmerry-quiz.netlify.app') === -1) return;
+
+    /* 클릭 시점 href 최신화 (기본 이동은 그대로 — preventDefault 없음) */
+    var url = quizUrl();
+    el.setAttribute('href', url);
+
+    var loc = 'other';
+    var p = el;
+    while (p && p !== document) {
+      if (p.id === 'bar') { loc = 'sticky_bar'; break; }
+      if (p.tagName === 'SECTION' && /(^|\s)fin(\s|$)/.test(p.className || '')) { loc = 'fin'; break; }
+      p = p.parentNode;
+    }
+
+    var now = Date.now();
+    if (now - lastFiredAt < 800) return;   /* 한 번의 클릭에 1세트만 */
+    lastFiredAt = now;
+
+    var chn = (inflow && inflow.channel) || 'direct';
+    try {
+      if (typeof gtag === 'function') gtag('event', 'quiz_cta_click', {
+        event_category: 'funnel',
+        cta_location: loc,
+        src: chn,
+        channel: chn,
+        utm_source: (inflow && inflow.utm_source) || '',
+        utm_campaign: (inflow && inflow.utm_campaign) || '',
+        from_landing: 'queen',
+        page: location.pathname,
+        transport_type: 'beacon'
+      });
+    } catch (err) {}
+    /* 기존 Meta·당근 전환(Lead)을 클릭당 1회씩 — kakao_click(기존 핸들러)과 별개 이벤트라 중복 없음 */
+    try { if (typeof window.fbq === 'function') window.fbq('track', 'Lead'); } catch (err) {}
+    try { if (typeof window.karrotLead === 'function') window.karrotLead(); } catch (err) {}
+  }, true);
+
+  /* 검증·디버그용 읽기 전용 (동작에 영향 없음) */
+  window.__queenInflow = function(){ return JSON.parse(JSON.stringify(inflow)); };
+})();
+</script>
 </body>
 </html>
 
