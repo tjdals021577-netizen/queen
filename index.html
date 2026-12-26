@@ -1616,6 +1616,16 @@ var FREE_LEFT = 3; // 오늘 남은 무료 상담 자리 (0이면 "오늘 마감
     return '';
   }
 
+  /* v18(2026-12-26): 인앱 브라우저에서 utm_source·referrer 가 모두 비어 direct 로 떨어지는 경우 User-Agent 로 채널 판별 */
+  function channelFromUA(ua){
+    ua = String(ua || '');
+    if (!ua) return '';
+    if (/Instagram/i.test(ua)) return 'instagram';
+    if (/\bFBAN\b|\bFBAV\b|FB_IAB|FBIOS|\bMessenger\b/i.test(ua)) return 'meta';
+    if (/Daangn|Karrot/i.test(ua)) return 'daangn';
+    return '';
+  }
+
   function readQuery(){
     var q;
     try { q = new URLSearchParams(location.search); } catch (e) { return {}; }
@@ -1635,6 +1645,7 @@ var FREE_LEFT = 3; // 오늘 남은 무료 상담 자리 (0이면 "오늘 마감
     if (!ch && qs.n_media) ch = 'naver';
     if (!ch && qs.fbclid) ch = 'meta';
     if (!ch) ch = channelFromReferrer(document.referrer);
+    if (!ch) ch = channelFromUA(navigator.userAgent);
     if (!ch) ch = 'direct';
     inflow = { src:'', from:'' };
     PARAM_KEYS.forEach(function(k){ inflow[k] = qs[k] || ''; });
@@ -1647,8 +1658,17 @@ var FREE_LEFT = 3; // 오늘 남은 무료 상담 자리 (0이면 "오늘 마감
     try { sessionStorage.setItem(STORE_KEY, JSON.stringify(inflow)); } catch (e) {}
   } else if (saved && saved.channel) {
     inflow = saved;
+    /* v18: 이전에 direct 로 저장된 세션이라도 지금 referrer·UA 가 채널을 말해 주면 보완 */
+    if ((inflow.channel || 'direct') === 'direct') {
+      var chFix = channelFromReferrer(document.referrer) || channelFromUA(navigator.userAgent);
+      if (chFix) {
+        inflow.channel = chFix;
+        inflow.label = CODE_LABEL[chFix] || '직접';
+        try { sessionStorage.setItem(STORE_KEY, JSON.stringify(inflow)); } catch (e) {}
+      }
+    }
   } else {
-    var ch0 = channelFromReferrer(document.referrer) || 'direct';
+    var ch0 = channelFromReferrer(document.referrer) || channelFromUA(navigator.userAgent) || 'direct';
     inflow = { src:'', utm_source:'', utm_medium:'', utm_campaign:'', utm_content:'', utm_term:'', fbclid:'', gclid:'', n_media:'', from:'', channel: ch0, label: CODE_LABEL[ch0] || '직접', referrer: document.referrer || '', ts: Date.now() };
     try { sessionStorage.setItem(STORE_KEY, JSON.stringify(inflow)); } catch (e) {}
   }
