@@ -417,7 +417,7 @@ button{font-family:inherit}
 .fin p{font-size:16px;color:#4b483f;margin-top:16px;line-height:1.72;letter-spacing:-.03em;font-weight:500}
 .kko{display:block;background:#12110f;color:#fee500;text-align:center;font-size:17px;font-weight:800;
  padding:20px;border-radius:14px;margin-top:28px;letter-spacing:-.04em}
-.ksub{display:block;text-align:center;margin-top:16px;font-size:13.5px;font-weight:600;color:#6b665b;letter-spacing:-.02em;text-decoration:underline;text-underline-offset:3px}
+.knote{display:block;text-align:center;margin-top:16px;font-size:13.5px;font-weight:600;color:#6b665b;letter-spacing:-.02em;line-height:1.5}
 .ft2{padding:38px 0 112px;font-size:11.5px;color:#5b5952;line-height:1.95;text-align:center;
  position:relative;z-index:20;background:#08080a}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 20px;
@@ -1161,9 +1161,9 @@ body{padding-top:38px}
 <section class="fin">
  <div class="w">
   <h2 data-rv>현재 상황<br>15분 무료통화상담 신청</h2>
-  <p data-rv>지금 상황이 어떤지 30초만 체크해 주세요.<br>상황에 맞춰서 15분 통화상담 드리겠습니다.</p>
-  <a class="kko rv d2" href="https://upmerry-quiz.netlify.app/">30초 체크하고 통화 신청하기 →</a>
-  <a class="ksub rv d2" href="https://pf.kakao.com/_lvxedX/chat">카톡으로 바로 물어보고 싶다면 →</a>
+  <p data-rv>지금 상황만 남겨주세요.<br>될지 안 될지부터 바로 말씀드릴게요.</p>
+  <a class="kko rv d2" href="https://pf.kakao.com/_lvxedX/chat">1:1 무료 전화상담 신청하기</a>
+  <div class="knote rv d2">카톡으로 통화 시간만 남기시면 연락드립니다</div>
  </div>
 </section>
 
@@ -1171,7 +1171,7 @@ body{padding-top:38px}
  업메리 · <a href="https://upmery.com/">공식 홈페이지(upmery.com)</a> · 후기와 캡처는 실제 기록이에요<br>수익은 개인의 활동량과 상황에 따라 다르며 보장되지 않습니다.<!-- 사업자 정보 채워서 주석 풀기: <br>상호 마잘남 · 대표 임성민 · 사업자등록번호 [ ] · 통신판매업 신고 [ ] -->
 </div>
 
-<div class="bar" id="bar"><div class="fqs">오늘 무료 통화 · <b>선착순 <span class="fqn2">3</span>명</b></div><a href="https://upmerry-quiz.netlify.app/">30초 체크하고 통화 신청하기 →</a></div>
+<div class="bar" id="bar"><div class="fqs">오늘 무료 통화 · <b>선착순 <span class="fqn2">3</span>명</b></div><a href="https://pf.kakao.com/_lvxedX/chat">무료 전화상담 신청하기</a></div>
 
 <script>
 /* 당근 전환 추적 — 카카오채널 문의 클릭을 잠재고객 수집(Lead)으로 기록 */
@@ -1561,12 +1561,16 @@ var FREE_LEFT = 3; // 오늘 남은 무료 상담 자리 (0이면 "오늘 마감
 
 <script>
 /* 유입 채널 추적 + 30초 체크(퀴즈) CTA 배선 — 2026-12-24
+   · 2026-12-26: 랜딩 메인 CTA를 카카오채널 직행(https://pf.kakao.com/_lvxedX/chat)으로 되돌려
+     현재 퀴즈 링크(a[href*="upmerry-quiz.netlify.app"])는 없음 → 아래 quiz 링크 보강·클릭 기록은 no-op.
+     유입 채널 판별·UA 패치(v18)·window.__queenInflow 는 그대로 유지하고, CTA 클릭은 기존
+     karrotGoKakao 핸들러(GA4 kakao_click·Meta Lead·당근 Lead)가 그대로 기록한다.
    · 기존 GA4(gtag)·Clarity·Meta 픽셀·당근 픽셀·카톡 핸들러는 건드리지 않고 이 블록만 덧붙인다.
    · 진입 시 URL query(utm_source·utm_medium·utm_campaign·utm_content·utm_term·fbclid·gclid·n_media·src)
      + document.referrer 로 유입 채널(daangn·meta·instagram·threads·naver·blog·direct)을 판별해 sessionStorage['um_inflow']에 저장.
-   · section.fin 검정 버튼과 #bar 노란 버튼(a[href*="upmerry-quiz.netlify.app"]) href를
+   · (구) section.fin 검정 버튼과 #bar 노란 버튼(a[href*="upmerry-quiz.netlify.app"]) href를
      https://upmerry-quiz.netlify.app/?src=<채널>&utm_source=…&utm_medium=…&utm_campaign=…&utm_content=…&fbclid=…&from=queen 으로 보강(초기 렌더 + 클릭 시).
-   · 클릭 시 GA4 quiz_cta_click(event_category:'funnel', cta_location:'fin'|'sticky_bar', src) +
+   · (구) 클릭 시 GA4 quiz_cta_click(event_category:'funnel', cta_location:'fin'|'sticky_bar', src) +
      기존 Meta Lead / 당근 Lead 전환을 클릭당 1회씩 발사. preventDefault·지연 없이 기본 이동 그대로. */
 (function(){
   var QUIZ_BASE = 'https://upmerry-quiz.netlify.app/';
